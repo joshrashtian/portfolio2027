@@ -12,6 +12,18 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.5.2"
+    "@astrojs/react": "^7.1.10",
+    "@iconify-json/lucide": "^1.2.168",
+    "@iconify-json/material-symbols": "^1.2.103",
+    "@iconify-json/simple-icons": "^1.2.107",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^7.5.2",
+    "astro-icon": "^1.2.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
   }
 }

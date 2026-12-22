@@ -1,0 +1,11 @@
+---
+import { projects } from "../../data";
+import ProjectCard from "./ProjectCard.astro";
+---
+
+<div class="font-funnel-sans py-3">
+    <h1 class="font-black text-4xl">Projects</h1>
+    <div class="mt-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+</div>

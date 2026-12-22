@@ -1,0 +1,184 @@
+---
+import { Image } from "astro:assets";
+import { Code } from "astro:components";
+import { Icon } from "astro-icon/components";
+import type { Project, ProjectLink, Tech } from "../../data";
+
+type Props = { project: Project };
+
+const { project } = Astro.props;
+const { visual } = project;
+
+const techIcons: Record<Tech, { icon: string; color: string }> = {
+    React: { icon: "react", color: "text-blue-500" },
+    "React Native": { icon: "react", color: "text-blue-500" },
+    "Next.js": { icon: "nextdotjs", color: "text-zinc-900" },
+    TypeScript: { icon: "typescript", color: "text-[#3178c6]" },
+    "Tailwind CSS": { icon: "tailwindcss", color: "text-[#38bdf8]" },
+    CSS: { icon: "css", color: "text-purple-500" },
+    "Framer Motion": { icon: "framer", color: "text-[#bb4b96]" },
+    Supabase: { icon: "supabase", color: "text-[#3ecf8e]" },
+    Expo: { icon: "expo", color: "text-zinc-900" },
+    Tauri: { icon: "tauri", color: "text-[#ffc131]" },
+    Rust: { icon: "rust", color: "text-zinc-900" },
+    Python: { icon: "python", color: "text-[#3776ab]" },
+    FastAPI: { icon: "fastapi", color: "text-[#009688]" },
+    "C++": { icon: "cplusplus", color: "text-[#00599c]" },
+    Qt: { icon: "qt", color: "text-[#41cd52]" },
+    "Raspberry Pi": { icon: "raspberrypi", color: "text-[#c51a4a]" },
+    Bluetooth: { icon: "bluetooth", color: "text-[#0082fc]" },
+    npm: { icon: "npm", color: "text-[#cb3837]" },
+};
+
+const linkIcons: Record<ProjectLink["icon"], string> = {
+    globe: "lucide:globe",
+    "git-branch": "lucide:git-branch",
+    book: "lucide:book",
+    github: "simple-icons:github",
+    apple: "simple-icons:apple",
+    npm: "simple-icons:npm",
+};
+
+const linkStyles = {
+    primary: "text-white hover:brightness-110",
+    secondary: "bg-zinc-900 text-white hover:bg-zinc-800",
+    outline: "border border-zinc-300 text-zinc-800 hover:border-zinc-400",
+};
+
+const shot =
+    "rounded-lg shadow-xl shadow-black/20 ring-1 ring-black/10 transition-transform duration-500 group-hover:scale-[1.03]";
+---
+
+<article
+    class="group col-span-1 flex flex-col p-4 rounded-xl bg-white"
+    data-project-card
+>
+    <div class="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-lg bg-zinc-100">
+        {visual.type === "video" && (
+            <video
+                src={`${visual.src}#t=0.1`}
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label={visual.label}
+                class="absolute inset-0 h-full w-full object-cover transition-transform duration-500"
+            />
+        )}
+        {visual.type === "images" && visual.images.length === 1 && (
+            <div
+                class:list={[
+                    "aspect-[2000/1184] w-[88%] overflow-hidden",
+                    shot,
+                ]}
+            >
+                <Image
+                    src={visual.images[0].src}
+                    alt={visual.images[0].alt}
+                    width={900}
+                    class="-mt-[3%] h-auto w-full"
+                />
+            </div>
+        )}
+        {visual.type === "images" && visual.images.length > 1 && (
+            <div class="flex h-full w-full items-start justify-center gap-4 pt-[8%]">
+                {visual.images.map((image, i) => (
+                    <Image
+                        src={image.src}
+                        alt={image.alt}
+                        width={340}
+                        class:list={[
+                            "h-auto w-[30%]",
+                            i % 2 === 1 && "mt-[10%]",
+                            shot,
+                        ]}
+                    />
+                ))}
+            </div>
+        )}
+        {visual.type === "code" && (
+            <div class:list={["w-[88%] overflow-hidden", shot]}>
+                <Code
+                    code={visual.code}
+                    lang={visual.lang as "ts"}
+                    theme="github-dark"
+                    wrap
+                    class="p-4 font-mono text-[11px] leading-relaxed"
+                />
+            </div>
+        )}
+    </div>
+
+    <div class="mt-4 flex items-baseline justify-between gap-4">
+        <h2 class="text-lg">
+            <span class="font-bold">{project.name}</span>
+            <span class="text-zinc-500"> - {project.tagline}</span>
+        </h2>
+        <span class="shrink-0 tabular-nums text-zinc-500">{project.year}</span>
+    </div>
+    <p class="mt-1 text-zinc-600">{project.description}</p>
+
+    <div class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
+        <ul class="flex flex-wrap items-center gap-2.5" aria-label="Built with">
+            {project.tech.map((tech) => (
+                <li title={tech}>
+                    <Icon
+                        name={`simple-icons:${techIcons[tech].icon}`}
+                        class:list={["h-5 w-5", techIcons[tech].color]}
+                        aria-hidden="true"
+                    />
+                    <span class="sr-only">{tech}</span>
+                </li>
+            ))}
+        </ul>
+        <div class="flex flex-wrap items-center gap-2">
+            {project.links.map((link) => {
+                const external = link.href.startsWith("http");
+                const variant = link.variant ?? "secondary";
+                return (
+                    <a
+                        href={link.href}
+                        target={external ? "_blank" : undefined}
+                        rel={external ? "noopener noreferrer" : undefined}
+                        class:list={[
+                            "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-xs transition",
+                            linkStyles[variant],
+                            variant === "primary" &&
+                                (link.color ?? "bg-zinc-800"),
+                        ]}
+                    >
+                        <Icon
+                            name={linkIcons[link.icon]}
+                            class="h-3.5 w-3.5"
+                            aria-hidden="true"
+                        />
+                        {link.label}
+                        {external && (
+                            <Icon
+                                name="lucide:arrow-up-right"
+                                class="-ml-0.5 h-3 w-3 opacity-60"
+                                aria-hidden="true"
+                            />
+                        )}
+                    </a>
+                );
+            })}
+        </div>
+    </div>
+</article>
+
+<script>
+    // Preview videos play while their card is hovered.
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+    document
+        .querySelectorAll<HTMLElement>("[data-project-card]")
+        .forEach((card) => {
+            const video = card.querySelector("video");
+            if (!video) return;
+            card.addEventListener("mouseenter", () => {
+                if (!reducedMotion.matches) video.play().catch(() => {});
+            });
+            card.addEventListener("mouseleave", () => video.pause());
+        });
+</script>
