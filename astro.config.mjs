@@ -18,9 +18,9 @@ export default defineConfig({
     },
     {
       provider: fontProviders.google(),
-      name: "DM Mono",
-      cssVariable: '--font-dm-mono',
-      weights: [400],
+      name: 'Geist Mono',
+      cssVariable: '--font-geist-mono',
+      weights: ['100 900'],
     },
     {
       provider: fontProviders.local(),

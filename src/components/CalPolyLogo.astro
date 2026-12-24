@@ -2,9 +2,6 @@
 import type { HTMLAttributes } from "astro/types";
 import Shield from "../../assets/svgs/cal-poly-shield.svg";
 
-// White shield on a Cal Poly green backdrop. The shield itself is white, so it needs the bg color.
-// Sits inline at text height by default. Resize with a height class, e.g. class="h-8".
-// Hidden from screen readers unless you pass an aria-label.
 type Props = HTMLAttributes<"svg">;
 
 const { class: className, "aria-label": label, ...rest } = Astro.props;

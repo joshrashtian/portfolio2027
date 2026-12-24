@@ -8,7 +8,7 @@
   --font-neue-montreal: var(--font-neue-montreal);
   --font-satoshi: var(--font-satoshi);
   --font-editundo: var(--font-editundo);
-  --font-mono: var(--font-dm-mono);
+  --font-mono: var(--font-geist-mono);
 }
 
 /* Light-only site: no dark: variants or prefers-color-scheme */

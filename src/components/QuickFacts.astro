@@ -1,0 +1,102 @@
+---
+import { Icon } from "astro-icon/components";
+
+type Tool = { name: string; icon: string; color: string };
+
+const toolbox: { category: string; tools: Tool[] }[] = [
+    {
+        category: "Languages",
+        tools: [
+            { name: "TypeScript", icon: "typescript", color: "text-[#3178c6]" },
+            { name: "C++", icon: "cplusplus", color: "text-[#00599c]" },
+            { name: "C", icon: "c", color: "text-[#5c6bc0]" },
+            { name: "Python", icon: "python", color: "text-[#3776ab]" },
+            { name: "Java", icon: "openjdk", color: "text-zinc-900" },
+        ],
+    },
+    {
+        category: "Libraries / Frameworks",
+        tools: [
+            { name: "React", icon: "react", color: "text-blue-500" },
+            { name: "Next.js", icon: "nextdotjs", color: "text-zinc-900" },
+            { name: "Astro", icon: "astro", color: "text-[#bc52ee]" },
+            { name: "Expo", icon: "expo", color: "text-zinc-900" },
+            {
+                name: "Tailwind CSS",
+                icon: "tailwindcss",
+                color: "text-[#38bdf8]",
+            },
+            { name: " Motion", icon: "framer", color: "text-[#bb4b96]" },
+            { name: "NestJS", icon: "nestjs", color: "text-[#e0234e]" },
+            { name: "Qt", icon: "qt", color: "text-[#41cd52]" },
+        ],
+    },
+    {
+        category: "Operational",
+        tools: [
+            { name: "Git", icon: "git", color: "text-[#f05032]" },
+            { name: "Docker", icon: "docker", color: "text-[#2496ed]" },
+            { name: "MacOS", icon: "apple", color: "text-zinc-900" },
+            { name: "Debian", icon: "debian", color: "text-[#a81d33]" },
+            { name: "Node.js", icon: "nodedotjs", color: "text-[#5fa04e]" },
+            { name: "Supabase", icon: "supabase", color: "text-[#3ecf8e]" },
+            { name: "PostgreSQL", icon: "postgresql", color: "text-[#4169e1]" },
+        ],
+    },
+    {
+        category: "Applications",
+        tools: [
+            { name: "Neovim", icon: "neovim", color: "text-[#57a143]" },
+            { name: "Xcode", icon: "xcode", color: "text-[#147efb]" },
+            {
+                name: "Premiere Pro",
+                icon: "adobepremierepro",
+                color: "text-[#7a5cff]",
+            },
+        ],
+    },
+];
+---
+
+<div class="font-mono">
+    <h2 class="font-bold text-2xl">Quick Information</h2>
+    <div class="grid grid-cols-2 w-full gap-y-4">
+        <ol class="col-span-2 px-3 lg:col-span-1 border-r">
+            <div class="border-b">
+                <h3 class="font-black">Currently Located</h3>
+                <p class="text-slate-500">San Luis Obispo / Los Angeles</p>
+            </div>
+        </ol>
+        <ol class="col-span-2 px-3 lg:col-span-1">
+            <div class="border-b">
+                <h3 class="font-black">Working Towards</h3>
+                <p class="text-slate-500">B.S. Computer Science at Cal Poly</p>
+            </div>
+        </ol>
+        <div class="col-span-2 px-3">
+            <h3 class="font-black">My Technology Toolbox</h3>
+            <div class="mt-3 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 xl:grid-cols-4">
+                {toolbox.map(({ category, tools }) => (
+                    <div>
+                        <h4 class="text-slate-500">{category}</h4>
+                        <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+                            {tools.map((tool) => (
+                                <li class="inline-flex items-center gap-1.5 text-sm">
+                                    <Icon
+                                        name={`simple-icons:${tool.icon}`}
+                                        class:list={[
+                                            "h-4 w-4 shrink-0",
+                                            tool.color,
+                                        ]}
+                                        aria-hidden="true"
+                                    />
+                                    {tool.name}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </div>
+</div>
