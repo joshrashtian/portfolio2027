@@ -1,5 +1,36 @@
 ---
 import { Icon } from "astro-icon/components";
+import Section from "./Section.astro";
+
+type Fact = {
+    label: string;
+    value?: string;
+    places?: { name: string; coordinates: string }[]; // coordinates show on hover
+    note?: string;
+};
+
+const facts: Fact[] = [
+    {
+        label: "Currently Located",
+        places: [
+            { name: "San Luis Obispo", coordinates: "35.28° N, 120.66° W" },
+            { name: "Los Angeles", coordinates: "34.05° N, 118.24° W" },
+        ],
+    },
+    {
+        label: "Graduating",
+        value: "June 2028",
+    },
+    { label: "Focus", value: "Systems Engineering and Full Stack Development" },
+    {
+        label: "Looking For",
+        value: "Summer 2027 Internships",
+    },
+    {
+        label: "Currently Building",
+        value: "We Are Atascadero Pride with Hack4Impact, PriusCluster, RiseByDay",
+    },
+];
 
 type Tool = { name: string; icon: string; color: string };
 
@@ -58,45 +89,52 @@ const toolbox: { category: string; tools: Tool[] }[] = [
 ];
 ---
 
-<div class="font-mono">
-    <h2 class="font-bold text-2xl">Quick Information</h2>
-    <div class="grid grid-cols-2 w-full gap-y-4">
-        <ol class="col-span-2 px-3 lg:col-span-1 border-r">
-            <div class="border-b">
-                <h3 class="font-black">Currently Located</h3>
-                <p class="text-slate-500">San Luis Obispo / Los Angeles</p>
+<Section id="about" title="About">
+    <dl class="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 2xl:grid-cols-3">
+        {facts.map(({ label, value, places, note }) => (
+            <div class="sm:last:col-span-2">
+                <dt class="font-mono text-sm text-slate-500">{label}</dt>
+                <dd class="mt-0.5 font-medium">
+                    {value}
+                    {places?.map(({ name, coordinates }, i) => (
+                        <>
+                            {i > 0 && " / "}
+                            <span
+                                tabindex="0"
+                                class="group/place relative inline-block cursor-help underline decoration-slate-300 decoration-dotted underline-offset-4"
+                            >
+                                {name}
+                                <span class="pointer-events-none absolute left-0 top-full z-10 mt-1.5 whitespace-nowrap rounded-md bg-zinc-900 px-2 py-1 font-mono text-xs font-normal text-white opacity-0 transition-opacity group-hover/place:opacity-100 group-focus/place:opacity-100">
+                                    {coordinates}
+                                </span>
+                            </span>
+                        </>
+                    ))}
+                </dd>
+                {note && <dd class="font-mono text-xs text-slate-500">{note}</dd>}
             </div>
-        </ol>
-        <ol class="col-span-2 px-3 lg:col-span-1">
-            <div class="border-b">
-                <h3 class="font-black">Working Towards</h3>
-                <p class="text-slate-500">B.S. Computer Science at Cal Poly</p>
+        ))}
+    </dl>
+</Section>
+
+<Section id="toolkit" title="My Personal Toolkit">
+    <div class="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 2xl:grid-cols-4">
+        {toolbox.map(({ category, tools }) => (
+            <div>
+                <h3 class="font-mono text-sm text-slate-500">{category}</h3>
+                <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+                    {tools.map((tool) => (
+                        <li class="inline-flex items-center gap-1.5">
+                            <Icon
+                                name={`simple-icons:${tool.icon}`}
+                                class:list={["h-4 w-4 shrink-0", tool.color]}
+                                aria-hidden="true"
+                            />
+                            {tool.name}
+                        </li>
+                    ))}
+                </ul>
             </div>
-        </ol>
-        <div class="col-span-2 px-3">
-            <h3 class="font-black">My Technology Toolbox</h3>
-            <div class="mt-3 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 xl:grid-cols-4">
-                {toolbox.map(({ category, tools }) => (
-                    <div>
-                        <h4 class="text-slate-500">{category}</h4>
-                        <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-2">
-                            {tools.map((tool) => (
-                                <li class="inline-flex items-center gap-1.5 text-sm">
-                                    <Icon
-                                        name={`simple-icons:${tool.icon}`}
-                                        class:list={[
-                                            "h-4 w-4 shrink-0",
-                                            tool.color,
-                                        ]}
-                                        aria-hidden="true"
-                                    />
-                                    {tool.name}
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                ))}
-            </div>
-        </div>
+        ))}
     </div>
-</div>
+</Section>

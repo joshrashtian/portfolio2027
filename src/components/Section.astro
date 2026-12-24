@@ -1,0 +1,16 @@
+---
+type Props = { id: string; title: string };
+
+const { id, title } = Astro.props;
+---
+
+<section
+    id={id}
+    aria-labelledby={`${id}-heading`}
+    class="grid grid-cols-1 gap-x-12 gap-y-6 border-t border-zinc-200 pt-10 font-funnel-sans lg:grid-cols-[12rem_minmax(0,1fr)]"
+>
+    <h2 id={`${id}-heading`} class="text-3xl font-black">{title}</h2>
+    <div class="min-w-0">
+        <slot />
+    </div>
+</section>

@@ -2,6 +2,16 @@ import type { ImageMetadata } from "astro";
 import MESAMobilePost from "../assets/images/projects/mesamobile-post.webp";
 import MESAMobileProfile from "../assets/images/projects/mesamobile-profile.webp";
 import PriusClusterImage from "../assets/images/projects/priuscluster.webp";
+import CalPolyShield from "../assets/svgs/cal-poly-shield.svg";
+import COCMark from "../assets/svgs/coc-mark.svg";
+import Hack4ImpactLogo from "../assets/images/icons/hack4impact.png";
+import HackMESALogo from "../assets/images/hackmesa.png";
+import MESALogo from "../assets/images/icons/mesalogo.png";
+
+export type Logo = {
+  src: ImageMetadata;
+  class?: string; // tile background / padding tweaks
+};
 
 export type TimelineEntry = {
   term: string;
@@ -11,6 +21,7 @@ export type TimelineEntry = {
 
 type Education = {
   school: string;
+  logo: Logo;
   degree: string;
   location: string;
   startDate: string;
@@ -25,6 +36,7 @@ type Education = {
 export const education: Education[] = [
   {
     school: "Cal Poly, San Luis Obispo",
+    logo: { src: CalPolyShield, class: "bg-[#154734] p-1.5" },
     degree: "B.S. Computer Science",
     location: "San Luis Obispo, CA",
     startDate: "2026",
@@ -36,7 +48,7 @@ export const education: Education[] = [
         classes: [
           "Introduction to Databases",
           "Engineering Statistics",
-          "System Software Mechanics (Low Level C)",
+          "System Software Mechanics",
         ],
         milestones: ["Joined hack4impact Software Engineering Position", "Joined Mustang Media Group Digital Team"],
       },
@@ -44,6 +56,7 @@ export const education: Education[] = [
   },
   {
     school: "College of the Canyons",
+    logo: { src: COCMark, class: "p-1" },
     degree: "A.S. Computer Science, A.S. Mathematics, A.S. Physics",
     location: "Santa Clarita, CA",
     startDate: "2023",
@@ -55,14 +68,12 @@ export const education: Education[] = [
       "Calculus",
       "Vector Calculus",
       "Linear Algebra and Differential Equations",
-      "Circuits",
       "Electricity and Magnetism Physics",
+      "Modern Physics (Quantum and Relativity)"
     ],
     clubs: ["COC Tech Club", "MESA", "MESA Skills Lab", "Active Minds"],
     awards: ["3.65 GPA", "Phi Theta Kappa", "NSLS"],
-    activities: [
-      "Founding Member and President of COC Tech Club, pushing it to the highest attendance in the club's history.",
-    ],
+
     timeline: [
       {
         term: "Spring 2026",
@@ -116,6 +127,7 @@ export const education: Education[] = [
 
 type Work = {
   company: string;
+  logo: Logo;
   role: string;
   location: string;
   startDate: string;
@@ -127,15 +139,20 @@ type Work = {
 export const work: Work[] = [
   {
     company: "Hack4Impact Cal Poly",
+    logo: { src: Hack4ImpactLogo },
     role: "Software Engineer",
     location: "San Luis Obispo, California",
     startDate: "October 2026",
     endDate: "Present",
-    details: ["Offered after Bootcamp Project Placed Top 5"],
+    details: [
+      "Currently building for We Are Atascadero Pride",
+      "Offered after Bootcamp Project Placed Top 5",
+    ],
     technologies_used: ["React", "NextJS", "MongoDB"]
   },
   {
     company: "HACKMESA",
+    logo: { src: HackMESALogo, class: "p-0.5" },
     role: "Lead Backend Engineer + Announcer",
     location: "Los Angeles City College, Los Angeles, California",
     startDate: "December 2025",
@@ -150,6 +167,7 @@ export const work: Work[] = [
   },
   {
     company: "MESA",
+    logo: { src: MESALogo },
     role: "Software Engineering Intern",
     location: "College of the Canyons, Valencia, California",
     startDate: "January 2024",
@@ -169,6 +187,7 @@ export const work: Work[] = [
   },
   {
     company: "MESA",
+    logo: { src: MESALogo },
     role: "Computer Science Lead, MESA Skills Lab",
     location: "College of the Canyons, Valencia, California",
     startDate: "March 2024",

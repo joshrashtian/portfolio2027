@@ -1,11 +1,11 @@
 ---
 import { projects } from "../../data";
+import Section from "../Section.astro";
 import ProjectCard from "./ProjectCard.astro";
 ---
 
-<div class="font-funnel-sans py-3">
-    <h1 class="font-black text-4xl">Projects</h1>
-    <div class="mt-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+<Section id="projects" title="Projects">
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
         {projects.map((project) => <ProjectCard project={project} />)}
     </div>
-</div>
+</Section>

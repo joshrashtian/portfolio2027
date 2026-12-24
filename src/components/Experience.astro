@@ -1,0 +1,113 @@
+---
+import { Image } from "astro:assets";
+import { education, work } from "../data";
+import Section from "./Section.astro";
+
+const panels = [
+    {
+        id: "education",
+        label: "Education",
+        class: "group-has-[#experience-technical:checked]:hidden",
+        entries: education.map((entry) => ({
+            title: entry.school,
+            logo: entry.logo,
+            subtitle: entry.degree,
+            location: entry.location,
+            dates: `${entry.startDate} - ${entry.endDate}`,
+            details: entry.activities ?? [],
+            tagsLabel: "Classes",
+            tags: entry.classes,
+        })),
+    },
+    {
+        id: "technical",
+        label: "Work Experience",
+        class: "group-has-[#experience-education:checked]:hidden",
+        entries: work.map((entry) => ({
+            title: entry.company,
+            logo: entry.logo,
+            subtitle: entry.role,
+            location: entry.location,
+            dates: `${entry.startDate} - ${entry.endDate}`,
+            details: entry.details,
+            tagsLabel: "Technologies used",
+            tags: entry.technologies_used ?? [],
+        })),
+    },
+];
+---
+
+<Section id="experience" title="Experience">
+    <div class="group">
+        <fieldset class="relative grid w-fit grid-cols-2 rounded-full bg-zinc-200 p-1">
+            <legend class="sr-only">Experience Type</legend>
+            <span
+                aria-hidden="true"
+                class="absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-white shadow-sm transition-transform duration-300 group-has-[#experience-technical:checked]:translate-x-full motion-reduce:transition-none"
+            ></span>
+            {panels.map((panel, i) => (
+                <label class="relative cursor-pointer rounded-full px-5 py-1.5 text-center text-zinc-500 transition-colors hover:text-zinc-900 has-checked:text-zinc-900 has-focus-visible:outline-2 has-focus-visible:outline-cyan-700">
+                    <input
+                        type="radio"
+                        name="experience"
+                        id={`experience-${panel.id}`}
+                        checked={i === 0}
+                        class="sr-only"
+                    />
+                    {panel.label}
+                </label>
+            ))}
+        </fieldset>
+
+        {panels.map((panel) => (
+            <ol
+                aria-label={`${panel.label} experience`}
+                class:list={["mt-4 flex flex-col gap-4", panel.class]}
+            >
+                {panel.entries.map((entry) => (
+                    <li class="flex gap-4 border-zinc-200 last:border-b-2 border-t-2 p-4">
+                        <Image
+                            src={entry.logo.src}
+                            alt=""
+                            width={96}
+                            height={96}
+                            class:list={[
+                                "h-12 w-12 shrink-0 rounded-lg border-0.5 border-zinc-200 object-contain",
+                                entry.logo.class,
+                            ]}
+                        />
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-col gap-x-4 sm:flex-row sm:items-baseline sm:justify-between">
+                                <h2 class="text-lg font-bold">{entry.title}</h2>
+                                <span class="shrink-0 font-mono text-zinc-500">
+                                    {entry.dates}
+                                </span>
+                            </div>
+                            <p>{entry.subtitle}</p>
+                            <p class="text-sm text-zinc-500">{entry.location}</p>
+                            {entry.details.length > 0 && (
+                                <ul class="mt-3 list-disc space-y-1 pl-5 text-zinc-600">
+                                    {entry.details.map((detail) => (
+                                        <li>{detail}</li>
+                                    ))}
+                                </ul>
+                            )}
+                            {entry.tags.length > 0 && (
+                                <ul
+                                    aria-label={entry.tagsLabel}
+                                    class="mt-3 flex flex-wrap gap-2 font-mono text-xs"
+                                >
+                                    {entry.tags.map((tag) => (
+                                        <li class="rounded-full bg-zinc-100 px-2.5 py-1 text-zinc-700">
+                                            {tag}
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+                    </li>
+                ))}
+            </ol>
+        ))}
+    </div>
+</Section>

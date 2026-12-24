@@ -114,7 +114,7 @@ const shot =
             <span class="font-bold">{project.name}</span>
             <span class="text-zinc-500"> - {project.tagline}</span>
         </h2>
-        <span class="shrink-0 tabular-nums text-zinc-500">{project.year}</span>
+        <span class="shrink-0 font-mono text-zinc-500">{project.year}</span>
     </div>
     <p class="mt-1 text-zinc-600">{project.description}</p>
 
@@ -141,7 +141,7 @@ const shot =
                         target={external ? "_blank" : undefined}
                         rel={external ? "noopener noreferrer" : undefined}
                         class:list={[
-                            "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-xs transition",
+                            "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition",
                             linkStyles[variant],
                             variant === "primary" &&
                                 (link.color ?? "bg-zinc-800"),
