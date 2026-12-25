@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDate } from "../../lib/blog";
+
+type Props = { post: CollectionEntry<"blog"> };
+
+const { published, type, draft } = Astro.props.post.data;
+---
+
+<p class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-sm text-slate-500">
+    <time datetime={published.toISOString().slice(0, 10)}>{formatDate(published)}</time>
+    {type && <span>{type}</span>}
+    {draft && <span class="text-amber-700">Draft</span>}
+</p>

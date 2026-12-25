@@ -1,0 +1,21 @@
+---
+import { getPosts } from "../../lib/blog";
+import Section from "../Section.astro";
+import PostList from "../blog/PostList.astro";
+
+const posts = (await getPosts()).slice(0, 3);
+---
+
+{
+    posts.length > 0 && (
+        <Section id="blog" title="Blog">
+            <PostList posts={posts} heading="h3" />
+            <a
+                href="/blog"
+                class="mt-6 inline-block rounded-sm font-medium text-cyan-700 underline-offset-4 outline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-cyan-700"
+            >
+                See all posts
+            </a>
+        </Section>
+    )
+}

@@ -1,14 +1,15 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @theme inline {
   --font-inter: var(--font-inter);
   --font-clash-display: var(--font-clash-display);
-  --font-funnel-sans: var(--font-funnel-sans);
+  --font-dm-sans: var(--font-dm-sans);
   --font-nippo: var(--font-nippo);
   --font-neue-montreal: var(--font-neue-montreal);
   --font-satoshi: var(--font-satoshi);
   --font-editundo: var(--font-editundo);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: var(--font-dm-mono);
 }
 
 /* Light-only site: no dark: variants or prefers-color-scheme */

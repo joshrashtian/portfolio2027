@@ -1,7 +1,138 @@
 ---
+const links = [
+    { href: "/#top", section: "top", label: "Home" },
+    { href: "/#about", section: "about", label: "About" },
+    { href: "/#experience", section: "experience", label: "Experience" },
+    { href: "/#projects", section: "projects", label: "Projects" },
+    { href: "/blog", section: "blog", label: "Blog" },
+];
+
+const onBlog = /^\/blog(\/|$)/.test(Astro.url.pathname);
 ---
 
-<footer class="w-fit font-funnel-sans p-4 border flex flex-row gap-5 border-zinc-200 fixed bg-white bottom-8 left-1/2 -translate-x-1/2 rounded-2xl">
-    <p>Home</p>
-    <p>About</p>
-</footer>
+<nav
+    id="site-nav"
+    aria-label="Main"
+    class="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full border border-zinc-200/80 bg-white/80 p-1 font-dm-sans shadow-lg shadow-zinc-900/5 backdrop-blur-md"
+>
+    <ul class="relative flex">
+        <li
+            data-indicator
+            aria-hidden="true"
+            class="absolute inset-y-0 left-0 rounded-full bg-zinc-100 opacity-0 duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] data-ready:opacity-100 data-ready:transition-[translate,width] motion-reduce:transition-none!"
+        ></li>
+        {links.map(({ href, section, label }) => (
+            <li class="relative">
+                <a
+                    href={href}
+                    data-section={section}
+                    aria-current={
+                        onBlog && section === "blog" ? "page" : undefined
+                    }
+                    class="block rounded-full px-2 py-2 text-[13px] font-medium text-zinc-500 outline-offset-2 transition-colors duration-200 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-cyan-700 aria-[current]:text-zinc-900 sm:px-4 sm:text-sm"
+                >
+                    {label}
+                </a>
+            </li>
+        ))}
+    </ul>
+</nav>
+
+<script>
+    const nav = document.querySelector<HTMLElement>("#site-nav")!;
+    const indicator = nav.querySelector<HTMLElement>("[data-indicator]")!;
+
+    const items =
+        location.pathname === "/"
+            ? [...nav.querySelectorAll<HTMLAnchorElement>("a")].flatMap(
+                  (link) => {
+                      const target = document.getElementById(
+                          link.dataset.section!,
+                      );
+                      return target ? [{ link, target }] : [];
+                  },
+              )
+            : [];
+
+    let active = nav.querySelector<HTMLAnchorElement>("a[aria-current]");
+
+    let locked = false;
+    let settleTimer: number | undefined;
+
+    function moveIndicator() {
+        if (!active) return;
+        const item = active.parentElement!;
+        indicator.style.width = `${item.offsetWidth}px`;
+        indicator.style.translate = `${item.offsetLeft}px 0`;
+    }
+
+    function setActive(link: HTMLAnchorElement) {
+        if (link === active) return;
+        active?.removeAttribute("aria-current");
+        active = link;
+        link.setAttribute("aria-current", "location");
+        moveIndicator();
+    }
+
+    function syncToScroll() {
+        if (locked || items.length === 0) return;
+        const { scrollHeight } = document.documentElement;
+        const atBottom =
+            scrollY > 0 && scrollY + innerHeight >= scrollHeight - 2;
+        const current = atBottom
+            ? items.at(-1)
+            : items.findLast(
+                  ({ target }) =>
+                      target.getBoundingClientRect().top <= innerHeight * 0.4,
+              );
+        setActive((current ?? items[0]).link);
+    }
+
+    function unlockWhenSettled() {
+        clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(() => {
+            locked = false;
+            syncToScroll();
+        }, 150);
+    }
+
+    function unlockNow() {
+        locked = false;
+    }
+
+    for (const { link } of items) {
+        if (!link.hash) continue;
+        link.addEventListener("click", (event) => {
+            if (
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey
+            )
+                return;
+            locked = true;
+            setActive(link);
+            unlockWhenSettled();
+        });
+    }
+
+    addEventListener(
+        "scroll",
+        () => {
+            if (locked) unlockWhenSettled();
+            else syncToScroll();
+        },
+        { passive: true },
+    );
+    addEventListener("wheel", unlockNow, { passive: true });
+    addEventListener("touchmove", unlockNow, { passive: true });
+    addEventListener("resize", syncToScroll);
+
+    new ResizeObserver(moveIndicator).observe(nav);
+
+    moveIndicator();
+    syncToScroll();
+    indicator.getBoundingClientRect();
+    indicator.dataset.ready = "";
+    addEventListener("load", syncToScroll);
+</script>

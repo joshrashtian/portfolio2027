@@ -1,14 +1,25 @@
 // @ts-check
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig, envField, fontProviders } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
 
 import react from '@astrojs/react';
 
+import mdx from '@astrojs/mdx';
+
+import vercel from '@astrojs/vercel';
+
 import icon from 'astro-icon';
 
 // https://astro.build/config
 export default defineConfig({
+  // Pages are still prerendered; this is only needed for the contact form's action
+  adapter: vercel(),
+  env: {
+    schema: {
+      RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+    },
+  },
   fonts: [
     {
       provider: fontProviders.google(), // or fontProviders.fontsource()
@@ -18,9 +29,11 @@ export default defineConfig({
     },
     {
       provider: fontProviders.google(),
-      name: 'Geist Mono',
-      cssVariable: '--font-geist-mono',
-      weights: ['100 900'],
+      name: 'DM Mono',
+      cssVariable: '--font-dm-mono',
+      weights: [400],
+      styles: ['normal'],
+      fallbacks: ['monospace'],
     },
     {
       provider: fontProviders.local(),
@@ -33,14 +46,11 @@ export default defineConfig({
       },
     },
     {
-      provider: fontProviders.local(),
-      name: 'Funnel Sans',
-      cssVariable: '--font-funnel-sans',
-      options: {
-        variants: [
-          { src: ['./assets/fonts/FunnelSans-VariableFont_wght.ttf'], weight: '300 800', style: 'normal' },
-        ],
-      },
+      provider: fontProviders.google(),
+      name: 'DM Sans',
+      cssVariable: '--font-dm-sans',
+      weights: ['100 1000'],
+      styles: ['normal'],
     },
     {
       provider: fontProviders.local(),
@@ -94,5 +104,5 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
-  integrations: [react(), icon()]
+  integrations: [react(), mdx(), icon()]
 });

@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from "astro:content";
+import PostMeta from "./PostMeta.astro";
+
+type Props = { posts: CollectionEntry<"blog">[]; heading?: "h2" | "h3" };
+
+const { posts, heading: Heading = "h2" } = Astro.props;
+---
+
+<ul class="divide-y divide-zinc-200">
+    {
+        posts.map((post) => (
+            <li class="group relative py-6 first:pt-0 last:pb-0">
+                <PostMeta post={post} />
+                <Heading class="mt-1 text-xl font-bold transition-colors duration-200 group-hover:text-cyan-700">
+                    <a
+                        href={`/blog/${post.id}`}
+                        class="rounded-sm outline-offset-4 after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-cyan-700"
+                    >
+                        {post.data.title}
+                    </a>
+                </Heading>
+                {post.data.summary && (
+                    <p class="mt-1 max-w-2xl text-zinc-600">{post.data.summary}</p>
+                )}
+            </li>
+        ))
+    }
+</ul>

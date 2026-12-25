@@ -21,7 +21,7 @@ const facts: Fact[] = [
         label: "Graduating",
         value: "June 2028",
     },
-    { label: "Focus", value: "Systems Engineering and Full Stack Development" },
+    { label: "Focus", value: "Embedded Systems and Full Stack Development" },
     {
         label: "Looking For",
         value: "Summer 2027 Internships",
@@ -111,7 +111,9 @@ const toolbox: { category: string; tools: Tool[] }[] = [
                         </>
                     ))}
                 </dd>
-                {note && <dd class="font-mono text-xs text-slate-500">{note}</dd>}
+                {note && (
+                    <dd class="font-mono text-xs text-slate-500">{note}</dd>
+                )}
             </div>
         ))}
     </dl>

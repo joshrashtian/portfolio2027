@@ -1,0 +1,24 @@
+---
+import PostList from "../../components/blog/PostList.astro";
+import Layout from "../../layouts/Layout.astro";
+import { getPosts } from "../../lib/blog";
+
+const posts = await getPosts();
+---
+
+<Layout
+    title="Blog | Joshua Rashtian"
+    description="Writing from Joshua Rashtian."
+>
+    <main class="mx-auto max-w-3xl">
+        <h1 class="text-4xl font-black sm:text-6xl">Blog</h1>
+
+        <div class="mt-10 border-t border-zinc-200 pt-10">
+            {posts.length > 0 ? (
+                <PostList posts={posts} />
+            ) : (
+                <p class="text-zinc-500">No posts yet. Check back soon.</p>
+            )}
+        </div>
+    </main>
+</Layout>

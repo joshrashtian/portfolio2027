@@ -1,0 +1,49 @@
+---
+import "../styles/global.css";
+import { Font } from "astro:assets";
+import Navigation from "../components/Navigation.astro";
+
+type Props = { title: string; description?: string };
+
+const { title, description } = Astro.props;
+---
+
+<html lang="en">
+    <head>
+        <Font cssVariable="--font-inter" />
+        <Font cssVariable="--font-clash-display" />
+        <Font cssVariable="--font-dm-sans" />
+        <Font cssVariable="--font-nippo" />
+        <Font cssVariable="--font-neue-montreal" />
+        <Font cssVariable="--font-satoshi" />
+        <Font cssVariable="--font-dm-mono" />
+
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" href="/favicon.ico" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <title>{title}</title>
+        {description && <meta name="description" content={description} />}
+    </head>
+    <body
+        id="top"
+        class="font-dm-sans px-5 py-10 sm:p-10 md:p-16 lg:p-24 pb-28! bg-slate-50 min-h-screen"
+    >
+        <slot />
+        <Navigation />
+        <script>
+            import Lenis from "lenis";
+            import "lenis/dist/lenis.css";
+
+            if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                new Lenis({
+                    autoRaf: true,
+                    lerp: 0.08,
+                    wheelMultiplier: 0.9,
+                    anchors: true,
+                });
+            }
+        </script>
+    </body>
+</html>

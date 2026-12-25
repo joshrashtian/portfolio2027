@@ -1,0 +1,57 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import { Icon } from "astro-icon/components";
+import PostMeta from "../../components/blog/PostMeta.astro";
+import Layout from "../../layouts/Layout.astro";
+import { getPosts } from "../../lib/blog";
+
+export async function getStaticPaths() {
+    const posts = await getPosts();
+    return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { title, summary, cover, tags } = post.data;
+const { Content } = await render(post);
+const coverClass = "mt-8 h-auto max-h-[36rem] w-auto max-w-full rounded-2xl";
+---
+
+<Layout title={`${title} | Joshua Rashtian`} description={summary}>
+    <main class="mx-auto max-w-3xl">
+        <a
+            href="/blog"
+            class="inline-flex items-center gap-2 rounded-sm text-sm font-medium text-zinc-500 outline-offset-4 transition-colors duration-200 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-cyan-700"
+        >
+            <Icon name="lucide:arrow-left" aria-hidden="true" /> All posts
+        </a>
+        <article>
+            <header class="mt-8">
+                <PostMeta post={post} />
+                <h1 class="mt-2 text-4xl font-black text-balance sm:text-5xl">{title}</h1>
+                {summary && <p class="mt-3 text-lg text-zinc-600">{summary}</p>}
+                {
+                    tags.length > 0 && (
+                        <ul class="mt-4 flex flex-wrap gap-2 font-mono text-xs" aria-label="Tags">
+                            {tags.map((tag) => (
+                                <li class="rounded-full bg-zinc-100 px-2.5 py-1 text-zinc-700">{tag}</li>
+                            ))}
+                        </ul>
+                    )
+                }
+            </header>
+            {
+                typeof cover === "string" ? (
+                    <img src={cover} alt="" class={coverClass} />
+                ) : (
+                    cover && <Image src={cover} alt="" width={Math.min(1536, cover.width)} class={coverClass} />
+                )
+            }
+            <div
+                class="prose prose-zinc mt-10 max-w-none prose-headings:font-bold prose-a:text-cyan-700 prose-a:underline-offset-4 prose-pre:rounded-xl prose-img:mx-auto prose-img:max-h-[40rem] prose-img:w-auto prose-img:rounded-xl prose-video:mx-auto prose-video:rounded-xl prose-figcaption:text-center"
+            >
+                <Content />
+            </div>
+        </article>
+    </main>
+</Layout>
